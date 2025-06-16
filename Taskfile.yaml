@@ -1,0 +1,16 @@
+version: "3"
+
+tasks:
+  up:
+    deps:
+      - up:backend
+      - up:frontend
+
+  up:backend:
+    silent: true
+    cmds:
+      - npm run -w packages/backend dev
+  up:frontend:
+    silent: true
+    cmds:
+      - npm run -w packages/frontend dev
