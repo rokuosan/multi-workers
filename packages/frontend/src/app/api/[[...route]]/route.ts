@@ -2,9 +2,9 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Hono } from "hono";
 
 const app = new Hono().basePath("/api")
-  .all("**", (c) => {
+  .all("**", async (c) => {
     const ctx = getCloudflareContext();
-    return ctx.env.API.fetch(c.req.raw);
+    return await ctx.env.API.fetch(c.req.raw);
   })
 
 
