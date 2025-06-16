@@ -14,3 +14,7 @@ tasks:
     silent: true
     cmds:
       - npm run -w packages/frontend dev
+
+  typegen:
+    cmds:
+      - npm run -ws cf-typegen
