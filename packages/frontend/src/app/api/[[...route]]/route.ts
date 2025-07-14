@@ -13,6 +13,9 @@ const app = new Hono().basePath("/api")
     console.log(res);
     return c.json({
       status: res.status,
+      statusText: res.statusText,
+      headers: Object.fromEntries(res.headers.entries()),
+      body: await res.text(),
     })
   })
 
