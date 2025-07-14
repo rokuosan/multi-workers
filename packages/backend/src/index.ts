@@ -11,5 +11,8 @@ app.get("/api", (c) => {
 app.get('/api/health', (c) => {
   return c.json({ status: 'ok' })
 })
+app.get('/api/hello', (c) => {
+  return c.json({ message: 'Hello from Hono!' })
+})
 
 export default app
